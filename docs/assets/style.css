@@ -61,3 +61,5 @@ footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:32px;col
 }
 #publications h3{margin:28px 0 10px}
 .pubs{margin:0;padding-left:1.5em}.pubs li{margin-bottom:12px;padding-left:4px}.pubs span{display:block;color:var(--soft);font-size:15px}
+.pubs .sec{border-left:3px solid var(--main);padding-left:12px;font-weight:600}.pubs .sec span{font-weight:400}
+.tag{background:var(--main);color:var(--on-main);border-radius:3px;padding:1px 7px;font-size:13px;font-weight:600;margin-right:4px}
