@@ -59,3 +59,5 @@ footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:32px;col
   .case{grid-template-columns:1fr;gap:22px}.row,.skills{grid-template-columns:1fr;gap:4px}.skills dd{margin-bottom:10px}
   .bar{grid-template-columns:104px 1fr 66px}
 }
+#publications h3{margin:28px 0 10px}
+.pubs{margin:0;padding-left:1.5em}.pubs li{margin-bottom:12px;padding-left:4px}.pubs span{display:block;color:var(--soft);font-size:15px}
