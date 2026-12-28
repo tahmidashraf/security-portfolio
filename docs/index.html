@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Md Tahmid Ashraf Chowdhury · Security Research and Detection Engineering</title>
+<meta name="description" content="Security research portfolio of Md Tahmid Ashraf Chowdhury: automated malware triage, Sigma and YARA detection rules, vulnerability prioritisation, botnet detection and an LLM triage agent, each tested on real data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="#top">Tahmid Chowdhury</a>
+  <nav aria-label="Main"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero wrap">
+  <div>
+    <h1>I build detection pipelines and test where they fail.</h1>
+    <p class="lead">I'm Tahmid, a software developer and researcher moving into threat detection. I write Python that triages samples, generates and checks detection rules, and measures false alarms before anything ships.</p>
+    <p class="actions"><a class="btn main" href="assets/Resume_Tahmid_Chowdhury_Security.pdf">Résumé (PDF)</a><a class="btn" href="https://github.com/tahmidashraf">GitHub</a><a class="btn" href="https://www.linkedin.com/in/md-tahmidashrafchowdhury/">LinkedIn</a></p>
+  </div>
+  <picture><source srcset="assets/profile.webp" type="image/webp"><img src="assets/profile.jpg" alt="Md Tahmid Ashraf Chowdhury" width="260" height="260"></picture>
+</section>
+
+<section id="work" class="wrap">
+  <h2>Projects</h2>
+  <p class="intro">Five projects from December 2026. Each has public code, automated tests, and a section on what its numbers do not prove.</p>
+
+  <article class="case">
+    <div class="text">
+      <h3>DetectForge</h3><p class="what">Malware triage and YARA rule pipeline</p>
+      <p>Takes in Windows programs, extracts behaviour without running them, maps it to MITRE ATT&amp;CK, and writes YARA rules. A rule is deployed only if it finds new variants and stays silent on clean software.</p>
+      <p class="limit"><b>Limit:</b> the malware families are inert files I made. The 800 clean programs are real, so the false-alarm result is real too.</p>
+      <p class="stack">Python · pefile · YARA · FastAPI · SQL · Prometheus metrics</p>
+      <p class="links"><a href="https://github.com/tahmidashraf/detectforge">Code and results</a></p>
+    </div>
+    <figure><figcaption><b>False alarms on 800 clean programs</b>, before and after filtering rule strings</figcaption><div id="c-forge" class="chart"></div></figure>
+  </article>
+
+  <article class="case">
+    <div class="text">
+      <h3>SigmaBench</h3><p class="what">Test bench for Sigma detection rules</p>
+      <p>Replays 278 recorded attacks and 372,161 clean Windows events through 2,210 rules. I wrote 16 rules for attacks the public set missed, and none of them fired on the clean logs.</p>
+      <p class="limit"><b>Limit:</b> I wrote those rules after studying the missed recordings. They close known gaps and say little about new attacks.</p>
+      <p class="stack">Python · Sigma · Sysmon · Windows event logs · multiprocessing</p>
+      <p class="links"><a href="https://github.com/tahmidashraf/sigmabench">Code and results</a> <a href="https://github.com/tahmidashraf/sigmabench/tree/main/rules">Read the 16 rules</a></p>
+    </div>
+    <figure><figcaption><b>Attack recordings detected</b>, by tactic</figcaption><div id="c-sigma" class="chart"></div></figure>
+  </article>
+
+  <article class="case">
+    <div class="text">
+      <h3>VulnRadar</h3><p class="what">Which vulnerabilities to patch first</p>
+      <p>Loads CVE, exploited-CVE and exploit-score feeds into SQL, goes back to 30 June 2025, and checks which ranking would have caught the 45 CVEs that were exploited later.</p>
+      <p class="limit"><b>Limit:</b> 45 is a small number, so the margins are wide.</p>
+      <p class="stack">Python · SQL window functions · NVD · CISA KEV · EPSS</p>
+      <p class="links"><a href="https://github.com/tahmidashraf/vulnradar">Code and results</a></p>
+    </div>
+    <figure><figcaption><b>Later-exploited CVEs caught</b>, by number of patches applied</figcaption>
+      <div id="c-vuln" class="chart"></div>
+      <label class="slider" for="budget">Patches you can apply: <output id="b-out"></output><input id="budget" type="range" min="0" max="23" value="3"></label>
+      <p id="b-text" aria-live="polite"></p></figure>
+  </article>
+
+  <article class="case">
+    <div class="text">
+      <h3>Triage Agent</h3><p class="what">LLM agent for security alerts, with limits it cannot override</p>
+      <p>A small model running offline reads an alert, calls read-only tools, and gives a verdict with quotes. Code then checks the quotes and decides the action. Logs are treated as hostile, because an attacker can write instructions into them.</p>
+      <p id="t-text"></p>
+      <p class="limit"><b>Limit:</b> <span id="t-limit"></span></p>
+      <p class="stack">Python · llama.cpp · Qwen2.5 1.5B · JSON-schema output · prompt-injection tests</p>
+      <p class="links"><a href="https://github.com/tahmidashraf/triage-agent">Code and results</a></p>
+    </div>
+    <figure><figcaption><b>What happened to each alert</b></figcaption><div id="c-triage" class="chart"></div></figure>
+  </article>
+
+  <article class="case">
+    <div class="text">
+      <h3>Botnet Flow Detector</h3><p class="what">Infected machines from network flows</p>
+      <p>A model that looks good on a random split finds almost nothing when the botnet family is new. The first number is easy to report. The second matters more on the day a new botnet arrives.</p>
+      <p class="limit"><b>Limit:</b> five captures from 2011, with one to three infected machines in each.</p>
+      <p class="stack">Python · pandas · LightGBM · CTU-13 flow records</p>
+      <p class="links"><a href="https://github.com/tahmidashraf/botnet-flow-detector">Code and results</a></p>
+    </div>
+    <figure><figcaption><b>Infected host-minutes found</b>, at about 1 false alert per 1,000</figcaption><div id="c-bot" class="chart"></div></figure>
+  </article>
+</section>
+
+<section id="experience" class="wrap">
+  <h2>Experience and education</h2>
+  <div class="rows">
+    <div class="row"><p class="when">Jan 2025 – Dec 2026</p><div><h3>Graduate Assistant, Universiti Teknologi PETRONAS</h3>
+      <p>Tutored Computer Forensics, Information Assurance and Security, and IT Audit. Prepared lab material on Zeek traffic analysis, browser forensics, network scanning, SQL injection, firewalls and Snort, and assessed about 70 students.</p>
+      <p>Researched machine learning that holds up under attack: federated learning methods that tolerate malicious participants.</p></div></div>
+    <div class="row"><p class="when">Oct 2023 – Dec 2024</p><div><h3>Junior Software Developer, GIGA Tech Limited</h3>
+      <p>Built a real-time OCR identity-verification module for a national food-ministry system, and extended its Spring Boot services and GraphQL API.</p></div></div>
+    <div class="row"><p class="when">2025 – 2026</p><div><h3>MSc in Information Technology (research), Universiti Teknologi PETRONAS</h3>
+      <p>Thesis on a blockchain tokenization framework, deployed on two public testnets.</p></div></div>
+    <div class="row"><p class="when">2020 – 2023</p><div><h3>BSc in Computer Science and Engineering, American International University-Bangladesh</h3>
+      <p>Magna Cum Laude, CGPA 3.81 of 4.00. Dean's Award for Academic Excellence.</p></div></div>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Detection</dt><dd>YARA, Sigma, Snort, Sysmon, Windows event logs, MITRE ATT&amp;CK mapping, false-positive testing</dd>
+    <dt>Analysis</dt><dd>PE static analysis, Ghidra and IDA (lab level), sandbox reports, Zeek, Wireshark, nmap, sqlmap, Kali</dd>
+    <dt>Engineering</dt><dd>Python, SQL (SQLite, PostgreSQL, MySQL), FastAPI, pytest, Git, GitHub Actions, Linux, Prometheus metrics, AWS/GCP basics</dd>
+    <dt>AI</dt><dd>LLM agents with tools, structured output, prompt-injection defence, scikit-learn, LightGBM, PyTorch</dd>
+  </dl>
+  <p>4 journal articles, 7 conference papers and 4 book chapters. Full list on <a href="https://scholar.google.com/citations?user=H9pB6RoAAAAJ&hl=en">Google Scholar</a>. My machine learning work is in a <a href="https://tahmidashraf.github.io/portfolio/">separate portfolio</a>.</p>
+</section>
+
+<section id="contact" class="wrap contact">
+  <h2>Contact</h2>
+  <p>I'm looking for an entry-level role in security research or detection engineering.</p>
+  <p><a class="btn main" href="mailto:tahmidashraf29@gmail.com">tahmidashraf29@gmail.com</a></p>
+</section>
+</main>
+<footer class="wrap">© 2026 Md Tahmid Ashraf Chowdhury</footer>
+<script src="assets/data.js"></script>
+<script src="assets/charts.js"></script>
+</body>
+</html>
